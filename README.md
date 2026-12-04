@@ -1,4 +1,4 @@
-# Car Dealership
+# VANDLABS Car Demo
 
 A self-hosted copy of the Framer site at
 <https://favorable-exceptions-718215.framer.app/>: all 23 pages, every image, font, script and
@@ -64,5 +64,8 @@ the HTML. If a new lazily loaded asset is added in Framer, append its URL there.
    - a `fetch` shim that answers Framer CMS `?range=` requests (which Framer's CDN serves as byte
      slices) by slicing the full static `.framercms` file.
 3. The Framer analytics script and the Framer editor-bar loader are removed.
+4. `scripts/rebrand.py` renames the site to "VANDLABS Car Demo": the logo/copyright wordmark, page
+   titles, meta descriptions, the footer credit and the search index. It runs last in `build.sh`,
+   so re-syncs keep the new name.
 
-The "Made in Framer" badge and the Google Maps embed on the contact page are unchanged.
+The Google Maps embed on the contact page is unchanged.
