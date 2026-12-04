@@ -57,6 +57,12 @@ def make_logo(root):
     open(svg_path, "w", encoding="utf-8").write(svg)
 
 
+def phrase_fix(s):
+    """'Car Dealership' copy -> 'VANDLABS Dealerships' (e.g. "#1 Luxury Car Dealership in Washington")."""
+    s = re.sub(r"\bCar Dealership(?:s?)\b", "VANDLABS Dealerships", s)
+    return re.sub(r"\bcar dealership(?:s?)\b", "VANDLABS dealerships", s)
+
+
 def sub_once(s, old, new, path):
     if old not in s:
         return s
@@ -77,12 +83,12 @@ def html_fix(s):
     s = s.replace(TITLE_SUFFIX_OLD, TITLE_SUFFIX_NEW)
     s = AKEM_ANCHOR.sub(lambda m: f'<span{m.group(1)}>{BRAND}</span>', s)
     s = IN_FRAMER_BLOCKS.sub("", s)
-    return s.replace("CAR DEALERSHIP", BRAND)
+    return phrase_fix(s.replace("CAR DEALERSHIP", BRAND))
 
 
 def search_fix(s):
     s = s.replace('"Made By","Akem","in","Framer",', '"Made By",')
-    return s.replace("CAR DEALERSHIP", BRAND)
+    return phrase_fix(s.replace("CAR DEALERSHIP", BRAND))
 
 
 def module_fix(s):
@@ -95,7 +101,7 @@ def module_fix(s):
     s = s.replace(DESC_OLD_RAW, DESC_NEW_RAW)
     s = s.replace("CAR DEALERSHIP\\xa9", "VANDLABS Car Demo\\xa9")
     s = s.replace("| CAR DEALERSHIP©", TITLE_SUFFIX_NEW)
-    return s.replace("CAR DEALERSHIP", BRAND)
+    return phrase_fix(s.replace("CAR DEALERSHIP", BRAND))
 
 
 make_logo(ROOT)
